@@ -1,0 +1,29 @@
+{
+  "parse": [
+    ["1,5", 150], ["1.5", 150], ["2", 200], ["0,01", 1], ["99999", 9999900],
+    ["0,005", null], ["-1", null], ["abc", null], ["1e9", null], ["100000", null], ["0", null], ["", null], ["1,", null]
+  ],
+  "totals": [
+    { "name": "decimal comma, vat rounds down 110.25",
+      "lines": [{"qty":"1,5","price":350}], "discount": 0, "vat": 21,
+      "expect": {"subtotal":52500,"discount":0,"base":525,"vat":110,"total":635} },
+    { "name": "330.33 with 10 percent discount rounds haleru to crowns",
+      "lines": [{"qty":"0,33","price":1001}], "discount": 10, "vat": 21,
+      "expect": {"subtotal":33033,"discount":3303,"base":297,"vat":62,"total":359} },
+    { "name": "base exactly .50 rounds up",
+      "lines": [{"qty":"0,5","price":1}], "discount": 0, "vat": 21,
+      "expect": {"subtotal":50,"discount":0,"base":1,"vat":0,"total":1} },
+    { "name": "vat exactly .50 rounds up",
+      "lines": [{"qty":"1","price":50}], "discount": 0, "vat": 1,
+      "expect": {"subtotal":5000,"discount":0,"base":50,"vat":1,"total":51} },
+    { "name": "discount exactly .5 haleru rounds up",
+      "lines": [{"qty":"0,5","price":101}], "discount": 5, "vat": 21,
+      "expect": {"subtotal":5050,"discount":253,"base":48,"vat":10,"total":58} },
+    { "name": "three lines, 7 percent discount",
+      "lines": [{"qty":"2","price":12400},{"qty":"3,25","price":890},{"qty":"10","price":95}], "discount": 7, "vat": 21,
+      "expect": {"subtotal":2864250,"discount":200498,"base":26638,"vat":5594,"total":32232} },
+    { "name": "vat 0 and no lines",
+      "lines": [], "discount": 0, "vat": 0,
+      "expect": {"subtotal":0,"discount":0,"base":0,"vat":0,"total":0} }
+  ]
+}
