@@ -1,0 +1,4 @@
+node_modules
+dist
+api/data/*
+!api/data/.htaccess
